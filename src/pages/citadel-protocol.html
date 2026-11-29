@@ -3,7 +3,7 @@ title: Citadel Protocol SDK (citadel_sdk): post-quantum networking for Rust | Av
 description: The Citadel Protocol is an open-source Rust SDK for post-quantum, end-to-end encrypted client-server and peer-to-peer networking, with NAT traversal, multi-layered ratcheting and an encrypted virtual filesystem.
 path: /citadel-protocol/
 layout: page
-updated: 2026-11-17
+updated: 2026-11-29
 product: citadel-protocol
 crumb: Citadel Protocol SDK
 h1: Citadel Protocol: a post-quantum networking SDK for Rust
@@ -18,11 +18,13 @@ h1: Citadel Protocol: a post-quantum networking SDK for Rust
 <section aria-labelledby="sec-h">
 <h2 id="sec-h">Which post-quantum algorithms does it use?</h2>
 <ul>
-<li><strong>Key encapsulation:</strong> Kyber (the default, NIST-standardised) and NTRU (sntrup761).</li>
+<li><strong>Key encapsulation:</strong> ML-KEM, as standardised by NIST in FIPS 203: ML-KEM-1024 by default, with ML-KEM-768 selectable, both from the formally verified libcrux implementation.</li>
 <li><strong>Ratcheting:</strong> a multi-layered key exchange and a 3D matrix ratchet, with per-message re-keying.</li>
-<li><strong>Encryption:</strong> AES-256-GCM, ChaCha20-Poly1305, Ascon-80pq, and Kyber "scramcryption", layered and configurable per session.</li>
+<li><strong>Encryption:</strong> AES-256-GCM, ChaCha20-Poly1305, Ascon-80pq, and ML-KEM "scramcryption", layered and configurable per session.</li>
 <li><strong>Security modes:</strong> a true perfect-forward-secrecy mode, and a best-effort mode for high throughput.</li>
-<li><strong>Primitives:</strong> drawn from the Open Quantum Safe and PQClean projects; TLS or QUIC can run underneath as a hybrid base layer.</li>
+<li><strong>Signatures:</strong> ML-DSA-65 (FIPS 204) and FN-DSA-512, optional per session.</li>
+<li><strong>Base layer:</strong> TLS or QUIC can run underneath as a hybrid base layer.</li>
+<li><strong>Audit status:</strong> the protocol is pending third-party security audits.</li>
 </ul>
 </section>
 <section aria-labelledby="net-h">
