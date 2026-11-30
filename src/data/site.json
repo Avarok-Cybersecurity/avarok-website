@@ -57,11 +57,11 @@
       "id": "citadel-workspace", "name": "Citadel Workspace", "alternateName": "Citadel Workspaces",
       "path": "/citadel-workspace/", "site": "https://work.avarok.net/", "siteLabel": "work.avarok.net",
       "accent": "#6e59a5", "kind": "Collaboration",
-      "oneLiner": "A post-quantum collaborative workspace: messages, calls, files and live documents travel directly between people, end-to-end encrypted.",
-      "description": "Citadel Workspace is a collaborative workspace in which every message, file and call is end-to-end encrypted with post-quantum cryptography and travels directly between people rather than through a server that could read it.",
+      "oneLiner": "An open-source, self-hostable team workspace: direct messages, calls, files and live documents are end-to-end encrypted with post-quantum cryptography; workspace channels are encrypted in transit to your own server.",
+      "description": "Citadel Workspace is an open-source (AGPL-3.0) team workspace. Direct messages, calls, files and live documents are end-to-end encrypted with post-quantum cryptography; workspace channels are encrypted in transit to your own server, which you can self-host.",
       "category": "CommunicationApplication", "os": "Web browser (installable PWA), with the Citadel Agent on macOS, Linux or Windows",
       "license": "AGPL-3.0", "repo": "https://github.com/Avarok-Cybersecurity/citadel-workspace",
-      "ctaHref": "https://work.avarok.net/", "cta": "Open Citadel Workspace", "publisher": "avarok", "free": false
+      "ctaHref": "https://work.avarok.net/", "cta": "Open Citadel Workspace", "publisher": "avarok", "free": true
     },
     {
       "id": "citadel-protocol", "name": "Citadel Protocol SDK", "alternateName": "citadel_sdk",
