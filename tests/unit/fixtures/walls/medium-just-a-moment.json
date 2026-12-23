@@ -1,0 +1,11 @@
+{
+  "note": "Constructed from Cloudflare's documented challenge response (cf-mitigated: challenge, interstitial titled \"Just a moment...\"); no live sample was captured. No cf-mitigated header, so only the title decides.",
+  "url": "https://blog.avarok.net/",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body></body></html>"
+}

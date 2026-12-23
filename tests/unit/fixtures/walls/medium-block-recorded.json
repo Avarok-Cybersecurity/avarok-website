@@ -1,0 +1,11 @@
+{
+  "note": "Recorded 2026-12-23 with curl and a Chrome user agent; status, headers and <title> kept, the rest of the page (which names the client's IP and a ray id) dropped.",
+  "url": "https://blog.avarok.net/",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Attention Required! | Cloudflare</title></head><body></body></html>"
+}

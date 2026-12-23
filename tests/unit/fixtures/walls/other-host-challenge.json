@@ -1,0 +1,12 @@
+{
+  "note": "The Medium challenge, from a host that is not Medium's: must fail.",
+  "url": "https://example.org/",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff",
+    "cf-mitigated": "challenge"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body></body></html>"
+}

@@ -1,0 +1,12 @@
+{
+  "note": "Constructed from Cloudflare's documented challenge response (cf-mitigated: challenge, interstitial titled \"Just a moment...\"); no live sample was captured. The title is left empty so only the header decides.",
+  "url": "https://blog.thomaspbraun.com/",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff",
+    "cf-mitigated": "challenge"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title></title></head><body></body></html>"
+}

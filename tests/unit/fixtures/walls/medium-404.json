@@ -1,0 +1,11 @@
+{
+  "note": "A Medium host answering 404: a dead link, must fail.",
+  "url": "https://blog.avarok.net/",
+  "status": 404,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Not Found</title></head><body></body></html>"
+}

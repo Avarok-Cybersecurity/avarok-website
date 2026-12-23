@@ -1,0 +1,11 @@
+{
+  "note": "The recorded Medium block page, from a family site: must fail.",
+  "url": "https://synchronized.work/",
+  "status": 403,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "x-content-type-options": "nosniff"
+  },
+  "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Attention Required! | Cloudflare</title></head><body></body></html>"
+}
