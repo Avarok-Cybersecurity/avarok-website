@@ -15,6 +15,15 @@ const BOT_WALLED = new Set([403, 429, 999]);
 // other host, still fails.
 const WALL_ONLY = (url: string, status: number | undefined) =>
   (status === 999 || status === 429) && new URL(url).hostname.endsWith('linkedin.com');
+// Medium (medium.com and the blogs it serves on custom domains) puts Cloudflare in front and, run to run,
+// answers scripted clients and CI browsers alike with 403 and Cloudflare's "Attention Required" block page
+// (2026-12-23: medium.com, blog.avarok.net and blog.thomaspbraun.com all did, from a runner and from a desktop).
+// That page proves the host is up and refused the client; a dead Medium blog answers Medium's own 404 instead.
+// Only that page, from those hosts, is walled; any other 403 still fails.
+const MEDIUM_HOSTS = new Set(['medium.com', 'blog.avarok.net', 'blog.thomaspbraun.com']);
+const CLOUDFLARE_BLOCK_TITLE = 'Attention Required! | Cloudflare';
+const MEDIUM_WALL = (url: string, status: number | undefined, title: string) =>
+  status === 403 && MEDIUM_HOSTS.has(new URL(url).hostname) && title === CLOUDFLARE_BLOCK_TITLE;
 
 async function collect(request: APIRequestContext): Promise<{ internal: Set<string>; external: Map<string, string> }> {
   const paths = [...sitemapPaths(await (await request.get('/sitemap.xml')).text()), '/404.html', '/offline/'];
@@ -63,6 +72,7 @@ async function resolves(request: APIRequestContext, browser: Browser, url: strin
   try {
     const nav = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
     if (nav && nav.status() < 400) return `${nav.status()} (browser)`;
+    if (MEDIUM_WALL(url, nav?.status(), await page.title())) return `${nav?.status()} (walled)`;
     return WALL_ONLY(url, nav?.status()) ? `${nav?.status()} (walled)` : `browser ${nav?.status()}`;
   } finally {
     await page.close();
@@ -94,6 +104,6 @@ test('every family, founder, source and download link resolves live', async ({ r
   }));
   expect(results.length).toBe(external.size);
   console.log(results.map(([url, , status]) => `${status.padEnd(14)} ${url}`).sort().join('\n'));
-  const broken = results.filter(([, , status]) => !/^(429|999) \(walled\)$/.test(status) && (!/^\d{3}( \((browser|contents API)\))?$/.test(status) || Number(status.slice(0, 3)) >= 400));
+  const broken = results.filter(([, , status]) => !/^(403|429|999) \(walled\)$/.test(status) && (!/^\d{3}( \((browser|contents API)\))?$/.test(status) || Number(status.slice(0, 3)) >= 400));
   expect(broken.map(([url, from, status]) => `${url} (on ${from}): ${status}`)).toEqual([]);
 });
