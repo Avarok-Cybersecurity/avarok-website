@@ -16,14 +16,15 @@ const BOT_WALLED = new Set([403, 429, 999]);
 const WALL_ONLY = (url: string, status: number | undefined) =>
   (status === 999 || status === 429) && new URL(url).hostname.endsWith('linkedin.com');
 // Medium (medium.com and the blogs it serves on custom domains) puts Cloudflare in front and, run to run,
-// answers scripted clients and CI browsers alike with 403 and Cloudflare's "Attention Required" block page
-// (2026-12-23: medium.com, blog.avarok.net and blog.thomaspbraun.com all did, from a runner and from a desktop).
-// That page proves the host is up and refused the client; a dead Medium blog answers Medium's own 404 instead.
-// Only that page, from those hosts, is walled; any other 403 still fails.
+// answers scripted clients and CI browsers alike with 403: Cloudflare's "Attention Required" block page, or a
+// challenge (`cf-mitigated: challenge`, "Just a moment..."). 2026-12-23: medium.com, blog.avarok.net and
+// blog.thomaspbraun.com all did, to a runner's browser and to curl from a desktop. Either answer comes from
+// Cloudflare in front of a live host; a dead Medium blog answers Medium's own 404 instead. Only those answers,
+// from those hosts, are walled; any other 403 still fails, and names its title and cf-mitigated header.
 const MEDIUM_HOSTS = new Set(['medium.com', 'blog.avarok.net', 'blog.thomaspbraun.com']);
-const CLOUDFLARE_BLOCK_TITLE = 'Attention Required! | Cloudflare';
-const MEDIUM_WALL = (url: string, status: number | undefined, title: string) =>
-  status === 403 && MEDIUM_HOSTS.has(new URL(url).hostname) && title === CLOUDFLARE_BLOCK_TITLE;
+const CLOUDFLARE_TITLES = new Set(['Attention Required! | Cloudflare', 'Just a moment...']);
+const MEDIUM_WALL = (url: string, status: number | undefined, title: string, mitigated: string | undefined) =>
+  status === 403 && MEDIUM_HOSTS.has(new URL(url).hostname) && (mitigated === 'challenge' || CLOUDFLARE_TITLES.has(title));
 
 async function collect(request: APIRequestContext): Promise<{ internal: Set<string>; external: Map<string, string> }> {
   const paths = [...sitemapPaths(await (await request.get('/sitemap.xml')).text()), '/404.html', '/offline/'];
@@ -72,8 +73,10 @@ async function resolves(request: APIRequestContext, browser: Browser, url: strin
   try {
     const nav = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30_000 });
     if (nav && nav.status() < 400) return `${nav.status()} (browser)`;
-    if (MEDIUM_WALL(url, nav?.status(), await page.title())) return `${nav?.status()} (walled)`;
-    return WALL_ONLY(url, nav?.status()) ? `${nav?.status()} (walled)` : `browser ${nav?.status()}`;
+    const title = await page.title();
+    const mitigated = nav?.headers()['cf-mitigated'];
+    if (MEDIUM_WALL(url, nav?.status(), title, mitigated)) return `${nav?.status()} (walled)`;
+    return WALL_ONLY(url, nav?.status()) ? `${nav?.status()} (walled)` : `browser ${nav?.status()} (title ${JSON.stringify(title)}, cf-mitigated ${mitigated ?? 'absent'})`;
   } finally {
     await page.close();
   }
