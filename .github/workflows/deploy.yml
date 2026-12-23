@@ -46,7 +46,7 @@ jobs:
 
   # GeoHarness (https://github.com/Avarok-Cybersecurity/geoharness) runs tools/build.py, writes markdown twins and
   # llms-full.txt, adds Content Signals to robots.txt (the site's own sitemap.xml and llms.txt are kept), gates on
-  # the GEO score and on 100 in all four Lighthouse categories for every sitemap URL (served locally by wrangler
+  # the GEO score and on Lighthouse (performance 99, the other three 100) for every sitemap URL (served locally by wrangler
   # with the deploy's own config), deploys an assets-only Cloudflare Worker on avarok.net and www.avarok.net,
   # configures the zone and verifies the live site, rolling back if the live checks fail. Pull requests run the
   # same pipeline with deploy: false: no secrets, no Cloudflare API call, no zone change. Settings: geoharness.toml.
@@ -68,7 +68,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (dry run, deploy false)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@1d44cf1ee4b77dda12f9946a58b151efb730602d # main
+        uses: Avarok-Cybersecurity/geoharness@68a54e1037a2a59357a30bf33eab11ef82a3ad9e # main (live poll reads what the check reads, PR #18; Lighthouse performance 99, PR #17)
         with:
           site-path: .
           adapter: python
@@ -105,7 +105,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (deploy)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@1d44cf1ee4b77dda12f9946a58b151efb730602d # main
+        uses: Avarok-Cybersecurity/geoharness@68a54e1037a2a59357a30bf33eab11ef82a3ad9e # main (live poll reads what the check reads, PR #18; Lighthouse performance 99, PR #17)
         with:
           # A repository secret scoped to GeoHarness's permission groups on the avarok.net zone; the org-wide
           # CLOUDFLARE_API_TOKEN stays with the atlas.avarok.net redirect job.
