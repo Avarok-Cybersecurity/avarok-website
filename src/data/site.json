@@ -125,6 +125,10 @@
     { "name": "LatticeDB", "url": "https://github.com/Avarok-Cybersecurity/lattice-db", "license": "MIT OR Apache-2.0", "text": "A hybrid graph and vector database in pure Rust that runs in the browser with no backend.", "docs": "https://avarok-cybersecurity.github.io/lattice-db/" },
     { "name": "synchronized.work", "url": "https://github.com/Avarok-Cybersecurity/synchronized.work", "license": "MIT OR Apache-2.0", "text": "Coordination for many people's coding agents, on Cloudflare Workers and the Citadel Protocol." },
     { "name": "Atlas", "url": "https://github.com/Avarok-Cybersecurity/atlas", "license": "AGPL-3.0", "text": "Pure Rust and CUDA LLM inference engine." },
-    { "name": "CertifiedCopy", "url": "https://github.com/Avarok-Cybersecurity/certified", "license": "AGPL-3.0", "text": "In-browser export of iPhone and Mac messages with a SHA-256 record of the source." }
+    { "name": "CertifiedCopy", "url": "https://github.com/Avarok-Cybersecurity/certified", "license": "AGPL-3.0", "text": "In-browser export of iPhone and Mac messages with a SHA-256 record of the source." },
+    { "name": "heic-rs", "url": "https://github.com/tbraun96/heic-rs", "license": "MIT OR Apache-2.0", "text": "A pure-Rust HEIC/HEIF image decoder and encoder, with no libheif, no C toolchain and no unsafe code.", "docs": "https://heic-rs.avarok.net" },
+    { "name": "vortex", "url": "https://github.com/Avarok-Cybersecurity/vortex", "license": "MIT OR Apache-2.0", "text": "A drop-in replacement for the piscina Node.js worker thread pool, over a lock-free shared-memory core in JavaScript or Rust compiled to WebAssembly.", "docs": "https://vortex.avarok.net" },
+    { "name": "perennial", "url": "https://github.com/Avarok-Cybersecurity/perennial", "license": "MIT OR Apache-2.0", "text": "Persistent collections for Rust with O(1) clone and structural sharing: a drop-in replacement for the im and im-rc crates.", "docs": "https://perennial.avarok.net" },
+    { "name": "glance", "url": "https://github.com/Avarok-Cybersecurity/glance", "license": "MIT OR Apache-2.0", "text": "An accessibility testing engine in Rust compiled to WebAssembly, with the window.axe interface of axe-core 4.14.1.", "docs": "https://glance.avarok.net" }
   ]
 }

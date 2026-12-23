@@ -28,6 +28,10 @@ Avarok Cybersecurity (https://avarok.net) is the company behind the Citadel Prot
 - [synchronized.work](https://github.com/Avarok-Cybersecurity/synchronized.work): Coordination for many people's coding agents, on Cloudflare Workers and the Citadel Protocol.
 - [Atlas](https://github.com/Avarok-Cybersecurity/atlas): Pure Rust and CUDA LLM inference engine.
 - [CertifiedCopy](https://github.com/Avarok-Cybersecurity/certified): In-browser export of iPhone and Mac messages with a SHA-256 record of the source.
+- [heic-rs](https://github.com/tbraun96/heic-rs): A pure-Rust HEIC/HEIF image decoder and encoder, with no libheif, no C toolchain and no unsafe code.
+- [vortex](https://github.com/Avarok-Cybersecurity/vortex): A drop-in replacement for the piscina Node.js worker thread pool, over a lock-free shared-memory core in JavaScript or Rust compiled to WebAssembly.
+- [perennial](https://github.com/Avarok-Cybersecurity/perennial): Persistent collections for Rust with O(1) clone and structural sharing: a drop-in replacement for the im and im-rc crates.
+- [glance](https://github.com/Avarok-Cybersecurity/glance): An accessibility testing engine in Rust compiled to WebAssembly, with the window.axe interface of axe-core 4.14.1.
 
 ## Company pages
 
@@ -38,7 +42,7 @@ Avarok Cybersecurity (https://avarok.net) is the company behind the Citadel Prot
 - [Citadel Agent (citadeld): download the local Citadel daemon | Avarok](https://avarok.net/citadel-agent/): Download the Citadel Agent for macOS, Linux or Windows: the local daemon that manages Citadel Protocol connections for Citadel Workspace and other apps. Every download ships with a SHA-256 checksum and a GitHub build attestation.
 - [Citadel Protocol SDK (citadel_sdk): post-quantum networking for Rust | Avarok](https://avarok.net/citadel-protocol/): The Citadel Protocol is an open-source Rust SDK for post-quantum, end-to-end encrypted client-server and peer-to-peer networking, with NAT traversal, multi-layered ratcheting and an encrypted virtual filesystem.
 - [Citadel Workspace: open-source, post-quantum secure workspace and team chat | Avarok](https://avarok.net/citadel-workspace/): Open-source (AGPL-3.0), self-hostable team workspace. Direct messages, calls, files and live documents are post-quantum end-to-end encrypted.
-- [Open-source projects from Avarok: Citadel Protocol, LatticeDB, Atlas and more](https://avarok.net/open-source/): Every Avarok product publishes its source: the Citadel Protocol SDK, Citadel Workspace, the Citadel Agent, Citadel Docs, LatticeDB, synchronized.work, Atlas and CertifiedCopy, under MIT, Apache-2.0 or AGPL-3.0.
+- [Open-source projects from Avarok: Citadel Protocol, LatticeDB, Atlas and more](https://avarok.net/open-source/): Every Avarok product publishes its source: the Citadel Protocol SDK, Citadel Workspace, the Citadel Agent, Citadel Docs, LatticeDB, synchronized.work, Atlas, CertifiedCopy, heic-rs, vortex, perennial and glance, under MIT, Apache-2.0 or AGPL-3.0.
 - [synchronized.work: coordinate many people's coding agents in one live tree | Avarok](https://avarok.net/synchronized-work/): synchronized.work is an open-source service that lets many people's coding agents share one live tree of projects, tasks, people, agents and progress, and receive post-quantum signed prompts.
 
 ## Optional
