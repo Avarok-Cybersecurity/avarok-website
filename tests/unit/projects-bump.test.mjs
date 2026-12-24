@@ -74,6 +74,8 @@ test("plan: the bump changes the one commit value and keeps the file's formattin
   assert.equal(out.replace(LATEST, PINNED), SITE_JSON);
   assert.throws(() => bumpSiteJson(SITE_JSON, "f".repeat(40), LATEST), /exactly once/);
   assert.throws(() => bumpFiles(["src/data/site.json", "site/projects.json", "site/index.html"]), /must not touch: site\/index.html/);
+  // the open-source page renders projects.json's live_stats, so a listing change may change it
+  assert.deepEqual(bumpFiles(["src/data/site.json", "site/projects.json", "site/open-source/index.html"]), ["src/data/site.json", "site/projects.json", "site/open-source/index.html"]);
   assert.throws(() => bumpFiles(["site/sitemap.xml"]), /must change src\/data\/site.json and site\/projects.json/);
 });
 
