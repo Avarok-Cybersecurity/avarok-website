@@ -36,9 +36,34 @@ test("the 404 and offline pages have no canonical and stay out of the sitemap; t
   assert.doesNotMatch(read("sitemap.xml"), /404|offline/);
 });
 
-test("the sitemap lists exactly the indexable pages, each with a lastmod", () => {
+test("the sitemap lists exactly the indexable pages and projects.json, each with a lastmod", () => {
   const locs = [...read("sitemap.xml").matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map((m) => m[1]);
-  assert.deepEqual(locs.sort(), indexable.map((p) => p.canonical).sort());
+  assert.deepEqual(locs.sort(), [...indexable.map((p) => p.canonical), `${ORIGIN}/projects.json`].sort());
+});
+
+test("projects.json is avarok-map's public list: schema 1, the public fields only, linked from llms.txt, served as JSON with CORS", () => {
+  const doc = JSON.parse(read("projects.json"));
+  assert.equal(doc.schema_version, 1);
+  assert.equal(doc.source, "https://github.com/Avarok-Cybersecurity/avarok-map");
+  assert.match(read("sitemap.xml"), new RegExp(`<loc>${ORIGIN}/projects\\.json</loc><lastmod>${doc.as_of}</lastmod>`));
+  assert.ok(doc.projects.length > 0);
+  const allowed = ["category", "description", "headline", "id", "latest_release", "name", "packages", "repo", "site", "status"];
+  for (const p of doc.projects) {
+    assert.deepEqual(Object.keys(p).sort(), allowed, p.id);
+    for (const k of ["site", "repo"]) assert.ok(p[k] === null || p[k].startsWith("https://"), `${p.id} ${k}`);
+  }
+  assert.doesNotMatch(read("projects.json"), /"(logo|svg|accent|evidence|status_reason|generated_from|last_commit)"/);
+  assert.match(read("llms.txt"), new RegExp(`\\(${ORIGIN}/projects\\.json\\)`));
+  assert.match(read("_headers"), /^\/projects\.json\n {2}Content-Type: application\/json; charset=utf-8\n {2}Access-Control-Allow-Origin: \*$/m);
+  assert.match(read("404.html"), /href="\/projects\.json"/);
+});
+
+test("projects.json is the pinned avarok-map commit's file, byte for byte (no copy kept here)", () => {
+  const src = DATA.projectsSource;
+  assert.equal(src.repo, "Avarok-Cybersecurity/avarok-map");
+  assert.match(src.commit, /^[0-9a-f]{40}$/);
+  assert.equal(src.path, "data/projects.json");
+  assert.ok(!existsSync(path.join(ROOT, "src", "data", "projects.json")), "src/ must not hold its own copy");
 });
 
 test("robots.txt names the search, answer-engine and training crawlers and points to the sitemap", () => {

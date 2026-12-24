@@ -15,9 +15,10 @@ import pathlib
 import re
 import shutil
 import sys
+import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sitegen import chrome, crawl, jsonld, product  # noqa: E402
+from sitegen import chrome, crawl, jsonld, product, projects  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -104,6 +105,12 @@ def service_worker(js_name: str) -> str:
     return f"const VERSION = {json.dumps(version)};\nconst PRECACHE = {json.dumps(precache)};\n{template}"
 
 
+def fetch_projects(source: dict) -> bytes:
+    """avarok-map's projects.json at the pinned commit (the only network read of the build)."""
+    with urllib.request.urlopen(projects.source_url(source), timeout=30) as r:  # noqa: S310 (fixed https URL)
+        return r.read()
+
+
 def main() -> None:
     data = json.loads(read(SRC / "data" / "site.json"))
     if SITE.exists():
@@ -130,6 +137,10 @@ def main() -> None:
         print(f"wrote {out.relative_to(ROOT)}")
     pages.sort(key=lambda m: (m["path"] != "/", m["path"]))
 
+    listing = fetch_projects(data["projectsSource"])
+    entries.append((data["origin"] + "/projects.json", projects.check(listing)))
+    (SITE / "projects.json").write_bytes(listing)
+
     (SITE / "sitemap.xml").write_text(crawl.sitemap(entries), encoding="utf-8")
     (SITE / "robots.txt").write_text(crawl.robots(data), encoding="utf-8")
     (SITE / "llms.txt").write_text(crawl.llms(data, pages), encoding="utf-8")
@@ -137,7 +148,7 @@ def main() -> None:
     (SITE / "sw.js").write_text(service_worker(js_name), encoding="utf-8")
     headers = read(SRC / "_headers").replace("{{STYLE_HASH}}", style_hash)
     (SITE / "_headers").write_text(headers, encoding="utf-8")
-    print("wrote site/sitemap.xml robots.txt llms.txt site.webmanifest sw.js _headers")
+    print("wrote site/projects.json sitemap.xml robots.txt llms.txt site.webmanifest sw.js _headers")
 
 
 if __name__ == "__main__":

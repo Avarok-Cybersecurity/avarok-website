@@ -2,6 +2,7 @@
   "//": "The one source for the organisation, its founder, the family of sites and every product. tools/build.py derives the cards, footer, JSON-LD, manifest, sitemap, robots.txt and llms.txt from it; tools/brand.py derives the icons and og-image; the tests read it to know which links and entities must exist. Every URL here was checked live (200, or a redirect to a 200) on the date in `verified`.",
   "verified": "2026-11-17",
   "origin": "https://avarok.net",
+  "projectsSource": { "//": "avarok-map's public project list, served byte for byte at /projects.json; bump the commit to publish a newer one.", "repo": "Avarok-Cybersecurity/avarok-map", "commit": "4c68a61273a4cbf780c8ba3a7839a6bb761f5b6a", "path": "data/projects.json" },
   "brand": {
     "name": "Avarok",
     "shortName": "Avarok",

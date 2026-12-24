@@ -45,6 +45,10 @@ def llms(data: dict, pages: list[dict]) -> str:
               f"- [{f['name']}]({f['url']}): {f['description']} Holder of {f['patent']}.", "",
               "## Open source", ""]
     lines += [f"- [{o['name']}]({o['url']}): {o['text']}" for o in data["openSource"]]
+    lines += ["", "## Projects", "",
+              f"- [Projects (JSON)]({origin}/projects.json): every Avarok project with its category, headline, "
+              "site, source repository, published packages and status, generated from "
+              "https://github.com/Avarok-Cybersecurity/avarok-map."]
     lines += ["", "## Company pages", ""]
     lines += [f"- [{pg['title']}]({origin}{pg['path']}): {pg['description']}"
               for pg in pages if pg["layout"] in ("home", "page")]
