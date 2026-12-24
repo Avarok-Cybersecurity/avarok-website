@@ -50,8 +50,11 @@ export function commitMessage(from, to) {
   ].join('\n');
 }
 
-/** The files a bump commits, from the build's changes; refuses changes outside them (the build must be reproducible). */
-export const BUMP_FILES = ['src/data/site.json', 'site/projects.json', 'site/sitemap.xml'];
+/**
+ * The files a bump commits, from the build's changes; refuses changes outside them (the build must be reproducible).
+ * The open-source page renders projects.json's live_stats link, so a changed listing can change it too.
+ */
+export const BUMP_FILES = ['src/data/site.json', 'site/projects.json', 'site/sitemap.xml', 'site/open-source/index.html'];
 export function bumpFiles(changed) {
   const stray = changed.filter((f) => !BUMP_FILES.includes(f));
   if (stray.length > 0) throw new Error(`the rebuild changed files a bump must not touch: ${stray.join(', ')}`);
