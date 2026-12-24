@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The daily projects.json bump (projects-bump.yml) dispatches this on its branch, then on main after merging:
+  # what GITHUB_TOKEN opens or merges starts no workflow by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,7 +60,7 @@ jobs:
   # bot fight mode and AI-bot blocking off) or are scoped to these two hosts (the zstd compression rule).
   dry-run:
     name: Build and gate (dry run)
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -87,7 +90,7 @@ jobs:
   deploy:
     name: Build, gate, deploy, verify
     needs: gates
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     # Never cancel a deploy half way: runs for main queue behind each other.
@@ -141,7 +144,7 @@ jobs:
   # (wrangler creates the custom domain and its DNS record). See workers/atlas-redirect/wrangler.toml.
   deploy-atlas-redirect:
     needs: gates
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
