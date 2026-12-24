@@ -37,6 +37,10 @@ Avarok Cybersecurity (https://avarok.net) is the company behind the Citadel Prot
 - [zstd-rs](https://github.com/Avarok-Cybersecurity/zstd-rs): A pure-Rust, no_std Zstandard (RFC 8878) compressor and decompressor with dictionary support, for wasm32 with zero imports, interoperating with the reference C zstd in both directions.
 - [rsadb](https://github.com/tbraun96/rsadb): A pure-Rust Android Debug Bridge client over USB and TCP, with no adb binary, no libusb and no C.
 
+## Projects
+
+- [Projects (JSON)](https://avarok.net/projects.json): every Avarok project with its category, headline, site, source repository, published packages and status, generated from https://github.com/Avarok-Cybersecurity/avarok-map.
+
 ## Company pages
 
 - [Avarok Cybersecurity: post-quantum security and infrastructure in Rust](https://avarok.net/): Avarok Cybersecurity builds post-quantum security software in Rust: the open-source Citadel Protocol SDK, Citadel Workspace, synchronized.work, Atlas Inference and CertifiedCopy.

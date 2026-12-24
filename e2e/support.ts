@@ -14,7 +14,10 @@ export function icoSizes(buf: Buffer): number[] {
   return Array.from({ length: buf.readUInt16LE(4) }, (_, i) => buf[6 + i * 16] || 256);
 }
 
-/** The pages to crawl: every sitemap URL rewritten onto the base under test, plus the 404 page. */
+/**
+ * The pages to crawl: every HTML page the sitemap lists, rewritten onto the base under test. Data files it also lists
+ * (/projects.json) are not pages: identity.spec.ts checks them.
+ */
 export function sitemapPaths(xml: string): string[] {
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p.endsWith('/') || p.endsWith('.html'));
 }
