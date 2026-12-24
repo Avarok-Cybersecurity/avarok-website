@@ -23,6 +23,18 @@ def source_url(source: dict) -> str:
     return f"https://raw.githubusercontent.com/{repo}/{commit}/{path}"
 
 
+def live_stats(raw: bytes) -> str | None:
+    """The live-stats site the listing names (top-level live_stats, additive in schema 1). avarok-map writes null until
+    the site answers; a listing without the key is refused, so a stale pin cannot hide the link silently."""
+    doc = json.loads(raw)
+    if "live_stats" not in doc:
+        raise ValueError("projects.json has no live_stats (null or an https URL): pin an avarok-map commit that writes it")
+    url = doc["live_stats"]
+    if url is not None and (not isinstance(url, str) or not re.match(r"^https://[^\s\"<>]+$", url)):
+        raise ValueError(f"projects.json live_stats must be an https URL: {url!r}")
+    return url
+
+
 def check(raw: bytes) -> str:
     """The as-of date of a valid projects.json; raises naming the first problem otherwise."""
     doc = json.loads(raw)

@@ -41,9 +41,12 @@ def cta(p: dict) -> str:
             f'<a class="btn btn-ghost" href="{p["ctaHref"]}">{e(p["cta"])}</a></section>')
 
 
-def fill(data: dict, meta: dict, body: str) -> str:
+def fill(data: dict, meta: dict, body: str, live_stats: str | None) -> str:
+    """live_stats: projects.json's live-stats URL, or None while avarok-map reports the site is not answering."""
     body = (body.replace("{{CARDS}}", product_cards(data)).replace("{{FAMILY}}", family_panel(data))
             .replace("{{OSS}}", oss_list(data)).replace("{{FOUNDER}}", founder_link(data)))
+    link = "" if live_stats is None else f'<p><a href="{e(live_stats)}">Live stats for every project</a></p>\n'
+    body = body.replace("{{LIVE_STATS}}\n", link)
     pid = meta.get("product")
     if pid is None:
         return body

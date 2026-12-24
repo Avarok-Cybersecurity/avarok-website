@@ -59,6 +59,14 @@ test("projects.json is avarok-map's public list: schema 1, the public fields onl
   assert.match(read("404.html"), /href="\/projects\.json"/);
 });
 
+test("the open-source page links to the live-stats site projects.json names, and only while it names one", () => {
+  const doc = JSON.parse(read("projects.json"));
+  assert.ok("live_stats" in doc, "avarok-map writes live_stats, null until the site answers");
+  const links = [...read("open-source/index.html").matchAll(/<a href="([^"]+)">Live stats for every project<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(links, doc.live_stats === null ? [] : [doc.live_stats]);
+  assert.doesNotMatch(readFileSync(path.join(ROOT, "src", "pages", "open-source.html"), "utf8"), /Live stats|https:\/\/city\./);
+});
+
 test("projects.json is the pinned avarok-map commit's file, byte for byte (no copy kept here)", () => {
   const src = DATA.projectsSource;
   assert.equal(src.repo, "Avarok-Cybersecurity/avarok-map");
