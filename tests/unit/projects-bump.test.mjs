@@ -15,7 +15,7 @@ const NEW = Buffer.from('{"schema_version":1,"as_of":"2026-12-25"}');
 const FAST = { pollMs: 1, findMs: 3, runMs: 3 };
 
 /** A checkout and a GitHub that answer like the real ones; `calls` records every API request. */
-function world({ head = LATEST, files = { [PINNED]: OLD, [LATEST]: NEW }, open = [], runConclusion = "success", changed, buildFails = false } = {}) {
+function world({ head = LATEST, files = { [PINNED]: OLD, [LATEST]: NEW }, open = [], runConclusion = "success", changed, buildFails = false, staleBranch = false } = {}) {
   const fs = { "src/data/site.json": Buffer.from(SITE_JSON), "site/projects.json": OLD, "site/sitemap.xml": Buffer.from("<urlset/>") };
   const calls = [];
   const io = {
@@ -30,6 +30,7 @@ function world({ head = LATEST, files = { [PINNED]: OLD, [LATEST]: NEW }, open =
     async api(method, p, body) {
       calls.push(`${method} ${p}`);
       if (p.startsWith("/pulls?state=open")) return open;
+      if (p.startsWith("/git/matching-refs/heads/")) return staleBranch ? [{ ref: `refs/heads/${p.slice("/git/matching-refs/heads/".length)}` }] : [];
       if (p === "/git/ref/heads/main") return { object: { sha: "m".repeat(40) } };
       if (p.startsWith("/git/commits/")) return { tree: { sha: "t0" } };
       if (p === "/git/blobs") return { sha: `blob-${calls.length}` };
@@ -100,6 +101,14 @@ test("a rebuild that touches other files opens no PR", async () => {
   const w = world({ changed: ["src/data/site.json", "site/projects.json", "site/about/index.html"] });
   await assert.rejects(bump(w.io, FAST), /must not touch/);
   assert.ok(!w.calls.some((c) => !c.startsWith("GET")));
+});
+
+test("a branch left by a run that failed before opening its PR is replaced, not refused", async () => {
+  const w = world({ staleBranch: true });
+  assert.equal(await bump(w.io, FAST), "merged");
+  const writes = w.calls.filter((c) => !c.startsWith("GET"));
+  assert.deepEqual(writes.slice(5, 7), [`DELETE /git/refs/heads/${branchName(LATEST)}`, "POST /git/refs"]);
+  assert.ok(!world().calls.some((c) => c.startsWith("DELETE")));
 });
 
 test("a bump already open for this commit is not opened twice", async () => {

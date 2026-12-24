@@ -23,6 +23,9 @@ async function commitOnBranch(io, { base, branch, files, message }) {
   }
   const newTree = await io.api('POST', '/git/trees', { base_tree: parent.tree.sha, tree });
   const commit = await io.api('POST', '/git/commits', { message, tree: newTree.sha, parents: [base] });
+  // A run that failed after this point left the branch without a PR (no open PR names it, or bump() stopped above).
+  const stale = await io.api('GET', `/git/matching-refs/heads/${branch}`);
+  if (stale.some((r) => r.ref === `refs/heads/${branch}`)) await io.api('DELETE', `/git/refs/heads/${branch}`);
   await io.api('POST', '/git/refs', { ref: `refs/heads/${branch}`, sha: commit.sha });
   return commit.sha;
 }
