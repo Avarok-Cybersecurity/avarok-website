@@ -134,6 +134,6 @@
     { "name": "heapdex", "url": "https://github.com/Avarok-Cybersecurity/heapdex", "license": "MIT OR Apache-2.0", "text": "Indexed priority queues for Rust with change-priority and remove-by-item in O(log n): a drop-in replacement for the priority-queue 2.7 crate, no_std and with no unsafe code.", "docs": "https://heapdex.avarok.net" },
     { "name": "swath", "url": "https://github.com/Avarok-Cybersecurity/swath", "license": "MIT OR Apache-2.0", "text": "A pure-Rust alternative to libvips: a drop-in for the libvips crate 2.3 for thumbnails, resizing and JPEG, PNG and WebP, with no C dependency and no unsafe code.", "docs": "https://swath.avarok.net" },
     { "name": "zstd-rs", "url": "https://github.com/Avarok-Cybersecurity/zstd-rs", "license": "MIT OR Apache-2.0", "text": "A pure-Rust, no_std Zstandard (RFC 8878) compressor and decompressor with dictionary support, for wasm32 with zero imports, interoperating with the reference C zstd in both directions.", "docs": "https://zstd-rs.avarok.net" },
-    { "name": "rsadb", "url": "https://github.com/tbraun96/rsadb", "license": "MIT OR Apache-2.0", "text": "A pure-Rust Android Debug Bridge client over USB and TCP, with no adb binary, no libusb and no C.", "docs": "https://docs.rs/rsadb" }
+    { "name": "rsadb", "url": "https://github.com/tbraun96/rsadb", "license": "MIT OR Apache-2.0", "text": "A pure-Rust Android Debug Bridge client over USB and TCP, with no adb binary, no libusb and no C.", "docs": "https://rsadb.avarok.net" }
   ]
 }
