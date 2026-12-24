@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // CI entry of the daily projects.json bump (.github/workflows/projects-bump.yml). Needs GITHUB_TOKEN
-// (contents, pull-requests and actions: write) and GITHUB_REPOSITORY; run from the repository root.
+// (contents and actions: write) and GITHUB_REPOSITORY; run from the repository root.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { MAP_REPO } from './plan.mjs';
