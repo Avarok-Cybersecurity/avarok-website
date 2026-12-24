@@ -68,7 +68,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (dry run, deploy false)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@19fab449203736796f1b25e43f217ff40d3efbfb # main (the live check waits until the new build holds for 3 rounds, PR #20)
+        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
         with:
           site-path: .
           adapter: python
@@ -105,7 +105,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (deploy)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@19fab449203736796f1b25e43f217ff40d3efbfb # main (the live check waits until the new build holds for 3 rounds, PR #20)
+        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
         with:
           # A repository secret scoped to GeoHarness's permission groups on the avarok.net zone; the org-wide
           # CLOUDFLARE_API_TOKEN stays with the atlas.avarok.net redirect job.
