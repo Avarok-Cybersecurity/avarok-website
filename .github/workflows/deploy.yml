@@ -71,7 +71,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (dry run, deploy false)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
+        uses: Avarok-Cybersecurity/geoharness@66125996e1c163f295a107e35252fdcd47a2513c # main (scanner probes 302 to projects.json, PR #22; one shared Compression Rule per zone, PR #21)
         with:
           site-path: .
           adapter: python
@@ -85,6 +85,7 @@ jobs:
           lighthouse-max-urls: "13"
           geo-min-score: "90"
           extra-optimizations: all -email_obfuscation
+          probe-redirect: https://avarok.net/projects.json
           deploy: "false"
 
   deploy:
@@ -108,7 +109,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (deploy)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
+        uses: Avarok-Cybersecurity/geoharness@66125996e1c163f295a107e35252fdcd47a2513c # main (scanner probes 302 to projects.json, PR #22; one shared Compression Rule per zone, PR #21)
         with:
           # A repository secret scoped to GeoHarness's permission groups on the avarok.net zone; the org-wide
           # CLOUDFLARE_API_TOKEN stays with the atlas.avarok.net redirect job.
@@ -126,6 +127,7 @@ jobs:
           lighthouse-max-urls: "13"
           geo-min-score: "90"
           extra-optimizations: all -email_obfuscation
+          probe-redirect: https://avarok.net/projects.json
           deploy: "true"
           # Pages owned both hosts (proxied CNAMEs to avarok-net.pages.dev). GeoHarness deletes those records and
           # binds each host to the Worker at once; the Pages project avarok-net stays as the way back.
