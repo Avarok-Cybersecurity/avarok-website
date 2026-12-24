@@ -37,22 +37,17 @@ export function bumpSiteJson(text, from, to) {
 
 export const branchName = (commit) => `${BRANCH_PREFIX}${commit.slice(0, 12)}`;
 
-export function prText(from, to) {
-  return {
-    title: `data: projects.json from avarok-map ${to.slice(0, 7)}`,
-    body: [
-      `Moves the pinned avarok-map commit from \`${from.slice(0, 7)}\` to \`${to.slice(0, 7)}\`, whose \`data/projects.json\` changed: `,
-      `https://github.com/${MAP_REPO}/compare/${from}...${to}`,
-      '',
-      'Opened by the daily projects-bump workflow after the build validated the new file (schema_version 1). It merges',
-      'itself only when the gates and the GeoHarness dry run it dispatched on this branch pass, then dispatches the deploy.',
-    ].join('\n'),
-  };
-}
-
-/** Open bump PRs for an older commit than `to`: superseded, closed when the new one opens. */
-export function superseded(openPulls, to) {
-  return openPulls.filter((p) => p.head.ref.startsWith(BRANCH_PREFIX) && p.head.ref !== branchName(to));
+/** The bump commit's message: a title line, then where the change came from and how it reached main. */
+export function commitMessage(from, to) {
+  return [
+    `data: projects.json from avarok-map ${to.slice(0, 7)}`,
+    '',
+    `Moves the pinned avarok-map commit from ${from.slice(0, 7)} to ${to.slice(0, 7)}, whose data/projects.json changed:`,
+    `https://github.com/${MAP_REPO}/compare/${from}...${to}`,
+    '',
+    'Committed by the daily projects-bump workflow after the build validated the new file (schema_version 1), and',
+    'fast-forwarded onto main only after the gates and the GeoHarness dry run on its branch passed.',
+  ].join('\n');
 }
 
 /** The files a bump commits, from the build's changes; refuses changes outside them (the build must be reproducible). */

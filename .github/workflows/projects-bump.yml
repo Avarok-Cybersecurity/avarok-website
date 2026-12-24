@@ -1,8 +1,9 @@
 name: projects.json bump
 
 # Daily, half an hour after avarok-map's collection (06:17 UTC): when avarok-map's data/projects.json changed, move the
-# pin in src/data/site.json, rebuild, open a PR with a GitHub-signed commit, dispatch the gates on it, merge on green
-# and dispatch the deploy. Pulls through the public API with the default GITHUB_TOKEN: no secret.
+# pin in src/data/site.json, rebuild, commit it (GitHub-signed) on an automation/projects-* branch, dispatch the gates
+# there, and only when they pass fast-forward main to that commit and dispatch the deploy. No PR: the organisation does
+# not let GitHub Actions open pull requests. Pulls through the public API with the default GITHUB_TOKEN: no secret.
 # Code and tests: tools/projects-bump/, tests/unit/projects-bump.test.mjs.
 on:
   schedule:
@@ -22,7 +23,6 @@ jobs:
     timeout-minutes: 75
     permissions:
       contents: write
-      pull-requests: write
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
