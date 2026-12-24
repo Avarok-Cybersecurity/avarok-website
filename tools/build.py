@@ -60,7 +60,7 @@ def out_path(path: str) -> pathlib.Path:
     return SITE / path.strip("/") / "index.html"
 
 
-def render(data: dict, meta: dict, body: str, head_t: str, css: str, js_name: str) -> str:
+def render(data: dict, meta: dict, body: str, head_t: str, css: str, js_name: str, live_stats: str | None) -> str:
     origin, layout = data["origin"], meta["layout"]
     url = origin + meta["path"]
     indexable = layout != "error"
@@ -79,7 +79,7 @@ def render(data: dict, meta: dict, body: str, head_t: str, css: str, js_name: st
         head = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:url"[^>]*>\n', "", head)
     head = head.replace("{{CANONICAL}}", url).replace("{{ORIGIN}}", origin)
 
-    body = product.fill(data, meta, body.strip())
+    body = product.fill(data, meta, body.strip(), live_stats)
     current = meta["path"] if meta["path"] in ("/open-source/", "/about/") else ""
     top = chrome.header(data, current)
     if layout == "page":
@@ -124,21 +124,23 @@ def main() -> None:
     (SITE / "js").mkdir()
     (SITE / "js" / js_name).write_text(js, encoding="utf-8")
 
+    listing = fetch_projects(data["projectsSource"])
+    as_of, live_stats = projects.check(listing), projects.live_stats(listing)
+
     head_t = read(SRC / "partials" / "head.html")
     pages, entries = [], []
     for page in sorted((SRC / "pages").glob("*.html")):
         meta, body = front_matter(read(page), page.name)
         out = out_path(meta["path"])
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render(data, meta, body, head_t, css, js_name), encoding="utf-8")
+        out.write_text(render(data, meta, body, head_t, css, js_name, live_stats), encoding="utf-8")
         pages.append(meta)
         if meta["layout"] != "error":
             entries.append((data["origin"] + meta["path"], meta["updated"]))
         print(f"wrote {out.relative_to(ROOT)}")
     pages.sort(key=lambda m: (m["path"] != "/", m["path"]))
 
-    listing = fetch_projects(data["projectsSource"])
-    entries.append((data["origin"] + "/projects.json", projects.check(listing)))
+    entries.append((data["origin"] + "/projects.json", as_of))
     (SITE / "projects.json").write_bytes(listing)
 
     (SITE / "sitemap.xml").write_text(crawl.sitemap(entries), encoding="utf-8")
