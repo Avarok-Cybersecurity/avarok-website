@@ -47,9 +47,10 @@ test("projects.json is avarok-map's public list: schema 1, the public fields onl
   assert.equal(doc.source, "https://github.com/Avarok-Cybersecurity/avarok-map");
   assert.match(read("sitemap.xml"), new RegExp(`<loc>${ORIGIN}/projects\\.json</loc><lastmod>${doc.as_of}</lastmod>`));
   assert.ok(doc.projects.length > 0);
-  const allowed = ["category", "description", "headline", "id", "latest_release", "name", "packages", "repo", "site", "status"];
+  // avarok-map adds fields within schema 1 (additive only); these must always be there.
+  const required = ["category", "description", "headline", "id", "latest_release", "name", "packages", "repo", "site", "status"];
   for (const p of doc.projects) {
-    assert.deepEqual(Object.keys(p).sort(), allowed, p.id);
+    for (const k of required) assert.ok(k in p, `${p.id} lacks ${k}`);
     for (const k of ["site", "repo"]) assert.ok(p[k] === null || p[k].startsWith("https://"), `${p.id} ${k}`);
   }
   assert.doesNotMatch(read("projects.json"), /"(logo|svg|accent|evidence|status_reason|generated_from|last_commit)"/);
