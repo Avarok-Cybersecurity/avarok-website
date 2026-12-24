@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The daily projects.json bump (projects-bump.yml) dispatches this on its branch, then on main after merging:
+  # what GITHUB_TOKEN opens or merges starts no workflow by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,7 +60,7 @@ jobs:
   # bot fight mode and AI-bot blocking off) or are scoped to these two hosts (the zstd compression rule).
   dry-run:
     name: Build and gate (dry run)
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -68,7 +71,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (dry run, deploy false)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
+        uses: Avarok-Cybersecurity/geoharness@66125996e1c163f295a107e35252fdcd47a2513c # main (scanner probes 302 to projects.json, PR #22; one shared Compression Rule per zone, PR #21)
         with:
           site-path: .
           adapter: python
@@ -82,12 +85,13 @@ jobs:
           lighthouse-max-urls: "13"
           geo-min-score: "90"
           extra-optimizations: all -email_obfuscation
+          probe-redirect: https://avarok.net/projects.json
           deploy: "false"
 
   deploy:
     name: Build, gate, deploy, verify
     needs: gates
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     # Never cancel a deploy half way: runs for main queue behind each other.
@@ -105,7 +109,7 @@ jobs:
           fetch-depth: 0
       - name: GeoHarness (deploy)
         id: geoharness
-        uses: Avarok-Cybersecurity/geoharness@f8ace11b8597994948832a87c8cee78b3600469e # main (every site on a zone shares one Compression Rule, PR #21)
+        uses: Avarok-Cybersecurity/geoharness@66125996e1c163f295a107e35252fdcd47a2513c # main (scanner probes 302 to projects.json, PR #22; one shared Compression Rule per zone, PR #21)
         with:
           # A repository secret scoped to GeoHarness's permission groups on the avarok.net zone; the org-wide
           # CLOUDFLARE_API_TOKEN stays with the atlas.avarok.net redirect job.
@@ -123,6 +127,7 @@ jobs:
           lighthouse-max-urls: "13"
           geo-min-score: "90"
           extra-optimizations: all -email_obfuscation
+          probe-redirect: https://avarok.net/projects.json
           deploy: "true"
           # Pages owned both hosts (proxied CNAMEs to avarok-net.pages.dev). GeoHarness deletes those records and
           # binds each host to the Worker at once; the Pages project avarok-net stays as the way back.
@@ -141,7 +146,7 @@ jobs:
   # (wrangler creates the custom domain and its DNS record). See workers/atlas-redirect/wrangler.toml.
   deploy-atlas-redirect:
     needs: gates
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

@@ -17,6 +17,7 @@ const ASSETS: [string, RegExp, (b: Buffer) => void][] = [
   ['/robots.txt', /^text\/plain/, (b) => expect(b.toString()).toMatch(/^Sitemap: https:\/\/avarok\.net\/sitemap\.xml$/m)],
   ['/llms.txt', /^text\/plain/, (b) => expect(b.toString()).toMatch(/^# Avarok\n/)],
   ['/sitemap.xml', /^(application|text)\/xml/, (b) => expect(b.toString()).toContain('<urlset')],
+  ['/projects.json', /^application\/json/, (b) => expect(JSON.parse(b.toString()).schema_version).toBe(1)],
 ];
 
 for (const [path, type, check] of ASSETS) {
@@ -27,6 +28,11 @@ for (const [path, type, check] of ASSETS) {
     check(await r.body());
   });
 }
+
+test('/projects.json may be read from any origin', async ({ request }) => {
+  const r = await request.get('/projects.json');
+  expect(r.headers()['access-control-allow-origin']).toBe('*');
+});
 
 test('the head points at the identity set with absolute OG and Twitter image URLs', async ({ page, request }) => {
   await page.goto('/');

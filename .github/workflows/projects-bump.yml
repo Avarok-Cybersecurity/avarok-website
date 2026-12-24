@@ -1,0 +1,37 @@
+name: projects.json bump
+
+# Daily, half an hour after avarok-map's collection (06:17 UTC): when avarok-map's data/projects.json changed, move the
+# pin in src/data/site.json, rebuild, open a PR with a GitHub-signed commit, dispatch the gates on it, merge on green
+# and dispatch the deploy. Pulls through the public API with the default GITHUB_TOKEN: no secret.
+# Code and tests: tools/projects-bump/, tests/unit/projects-bump.test.mjs.
+on:
+  schedule:
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: projects-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Bump when avarok-map's projects.json changed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/projects-bump/main.mjs
