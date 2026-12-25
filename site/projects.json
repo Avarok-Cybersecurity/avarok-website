@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "live_stats": "https://city.avarok.net",
   "projects": [
     {
@@ -594,6 +594,107 @@
       "tagline": "bitmap to SVG tracing"
     },
     {
+      "category": "copyleft",
+      "description": "figtrim: a drop-in replacement for the dtoa-short crate (Rust). Formats f32/f64 to short decimal text with byte-identical output. MIT OR Apache-2.0.",
+      "headline": "2.13× faster than dtoa-short 0.4.0 on random f32 values, with identical output",
+      "id": "figtrim",
+      "latest_release": {
+        "date": "2026-12-24",
+        "tag": "v0.1.0"
+      },
+      "name": "figtrim",
+      "packages": [
+        {
+          "name": "figtrim",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/figtrim",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "2.13× faster on random f32 values",
+            "source": "https://github.com/Avarok-Cybersecurity/figtrim/blob/57a1fdaaa80b94b903cc8e6271fa90e1e432e004/README.md"
+          },
+          "license": "MPL-2.0",
+          "name": "dtoa-short",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/figtrim/blob/57a1fdaaa80b94b903cc8e6271fa90e1e432e004/README.md",
+              "text": "MIT OR Apache-2.0; dtoa-short is MPL-2.0"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/figtrim/blob/57a1fdaaa80b94b903cc8e6271fa90e1e432e004/README.md",
+              "text": "2.13× faster than dtoa-short 0.4.0 on random f32 values (2.12× on f64)"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/figtrim/blob/57a1fdaaa80b94b903cc8e6271fa90e1e432e004/README.md",
+              "text": "The 0.4.0 API at the crate root and the 0.3.5 API in figtrim::v0_3, with identical text on every f32"
+            },
+            {
+              "kind": "no_std",
+              "source": "https://github.com/Avarok-Cybersecurity/figtrim/blob/57a1fdaaa80b94b903cc8e6271fa90e1e432e004/README.md",
+              "text": "no_std, no dependencies and no unsafe"
+            }
+          ],
+          "reference_version": "0.4.0",
+          "registry": "crates.io:dtoa-short",
+          "url": "https://crates.io/crates/dtoa-short"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/figtrim",
+      "site": "https://figtrim.avarok.net",
+      "status": "active",
+      "tagline": "short float formatting"
+    },
+    {
+      "category": "copyleft",
+      "description": "Fast ANSI-to-HTML for Python in Rust: a drop-in replacement for ansi2html 1.9.5 with byte-identical output. MIT OR Apache-2.0.",
+      "headline": "37.0× faster than ansi2html 1.9.5 on a 1 MB coloured log, one thread, with identical output",
+      "id": "hueline",
+      "latest_release": null,
+      "name": "hueline",
+      "packages": [],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "37.0× faster on a 1 MB coloured log, one thread",
+            "source": "https://github.com/Avarok-Cybersecurity/hueline/blob/79a0674a41f7a0a16cd733d75866648783180ed4/README.md"
+          },
+          "license": "LGPL-3.0-or-later",
+          "name": "ansi2html",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/hueline/blob/79a0674a41f7a0a16cd733d75866648783180ed4/README.md",
+              "text": "MIT OR Apache-2.0; ansi2html is LGPL-3.0-or-later"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/hueline/blob/79a0674a41f7a0a16cd733d75866648783180ed4/README.md",
+              "text": "37.0× faster than ansi2html 1.9.5 on a 1 MB coloured log (240 vs 6.49 MB/s, one thread)"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/hueline/blob/79a0674a41f7a0a16cd733d75866648783180ed4/docs/COMPAT.md",
+              "text": "A drop-in replacement: from hueline import Ansi2HTMLConverter, with ansi2html's own 41 tests passing unmodified"
+            }
+          ],
+          "reference_version": "1.9.5",
+          "registry": "pypi:ansi2html",
+          "url": "https://pypi.org/project/ansi2html/"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/hueline",
+      "site": "https://hueline.avarok.net",
+      "status": "active",
+      "tagline": "ANSI to HTML"
+    },
+    {
       "category": "ai",
       "description": "Pure Rust Inference Engine",
       "headline": "LLM inference engine in pure Rust and CUDA, with an OpenAI-compatible server",
@@ -651,8 +752,8 @@
       "headline": "A post-quantum, peer-to-peer collaborative workspace",
       "id": "citadel-workspace",
       "latest_release": {
-        "date": "2026-12-24",
-        "tag": "agent-v0.15.36"
+        "date": "2026-12-25",
+        "tag": "agent-v0.15.38"
       },
       "name": "Citadel Workspace",
       "packages": [],
@@ -822,7 +923,7 @@
       ],
       "replaces": [],
       "repo": "https://github.com/tbraun96/rsadb",
-      "site": null,
+      "site": "https://rsadb.avarok.net",
       "status": "active",
       "tagline": "Android Debug Bridge client"
     },
