@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "live_stats": "https://city.avarok.net",
   "projects": [
     {
@@ -1286,7 +1286,7 @@
           "name": "mailslit",
           "registry": "pypi",
           "total": 4,
-          "version": "0.1.0"
+          "version": "0.2.0"
         },
         "platform": "x86_64-unknown-linux-gnu",
         "summary": "dependencies: 4, extract-msg at least 21",
@@ -1299,12 +1299,12 @@
           "version": "0.60.2"
         }
       },
-      "description": "Reads Outlook .msg files in Python and Rust: people, dates, text, HTML out of RTF, attachments, messages inside messages. The reading API of extract-msg 0.60.2 without its 21 dependencies. No unsafe code, runs in WebAssembly. MIT OR Apache-2.0.",
-      "headline": "279× faster than extract-msg 0.60.2 on 153 public mails, and 1.44× on the one that gains least",
+      "description": "Reads, saves and writes Outlook .msg files in Python and Rust: people, dates, text, HTML, attachments, PDF. The API of extract-msg 0.60.2 with 4 dependencies instead of 21. No unsafe code, runs in WebAssembly. MIT OR Apache-2.0.",
+      "headline": "454× faster than extract-msg 0.60.2 on 153 public mails, and 6.56× on the one that gains least",
       "id": "mailslit",
       "latest_release": {
         "date": "2027-01-01",
-        "tag": "v0.1.0"
+        "tag": "v0.2.0"
       },
       "name": "mailslit",
       "packages": [
@@ -1312,38 +1312,38 @@
           "name": "mailslit",
           "registry": "crates.io",
           "url": "https://crates.io/crates/mailslit",
-          "version": "0.1.0"
+          "version": "0.2.0"
         },
         {
           "name": "mailslit",
           "registry": "pypi",
           "url": "https://pypi.org/project/mailslit/",
-          "version": "0.1.0"
+          "version": "0.2.0"
         }
       ],
       "replaces": [
         {
           "benchmark": {
-            "headline": "279× faster on 153 public mails, and 1.44× on the one that gains least",
-            "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/2883985306fc7507a0173f0765adcee13cbf31aa/README.md"
+            "headline": "454× faster on 153 public mails, and 6.56× on the one that gains least",
+            "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/084b96126f69c7dbef9dcc8b098c8b222457c40b/README.md"
           },
           "license": "GPL-3.0",
           "name": "extract-msg",
           "reasons_obsoleted": [
             {
               "kind": "license",
-              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/2883985306fc7507a0173f0765adcee13cbf31aa/README.md",
+              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/084b96126f69c7dbef9dcc8b098c8b222457c40b/README.md",
               "text": "MIT OR Apache-2.0; extract-msg is GPL-3.0"
             },
             {
               "kind": "speed",
-              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/2883985306fc7507a0173f0765adcee13cbf31aa/README.md",
-              "text": "279× faster than extract-msg 0.60.2 on 153 public mails (129 ms against 35.9 s)"
+              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/084b96126f69c7dbef9dcc8b098c8b222457c40b/README.md",
+              "text": "454× faster than extract-msg 0.60.2 on 153 public mails (81.1 ms against 36.9 s)"
             },
             {
               "kind": "api-compat",
-              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/2883985306fc7507a0173f0765adcee13cbf31aa/README.md",
-              "text": "For programs that read: import mailslit as extract_msg gives the same names and values. It does not save"
+              "source": "https://github.com/Avarok-Cybersecurity/mailslit/blob/084b96126f69c7dbef9dcc8b098c8b222457c40b/README.md",
+              "text": "import mailslit as extract_msg gives the same names and values. It saves as text, HTML, JSON and PDF, without another program"
             },
             {
               "kind": "supply-chain",
@@ -1357,9 +1357,565 @@
         }
       ],
       "repo": "https://github.com/Avarok-Cybersecurity/mailslit",
-      "site": null,
+      "site": "https://mailslit.avarok.net",
       "status": "active",
       "tagline": "Outlook .msg files for Python"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "@avarok/hewstone",
+          "registry": "npm",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, @cdktf/hcl2json 4",
+        "target": {
+          "compiled_in": 0,
+          "installed": 4,
+          "name": "@cdktf/hcl2json",
+          "registry": "npm",
+          "total": 4,
+          "version": "0.21.0"
+        }
+      },
+      "description": "Terraform and HCL2 files to JSON, and syntax trees of expressions, for Node.js and browsers: the five functions of the archived @cdktf/hcl2json. Rust in WebAssembly, no dependencies, MIT OR Apache-2.0.",
+      "headline": "16.5× faster than @cdktf/hcl2json 0.21.0 on 268 files of three AWS modules, loading included",
+      "id": "hewstone",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "hewstone",
+      "packages": [
+        {
+          "name": "@avarok/hewstone",
+          "registry": "npm",
+          "url": "https://www.npmjs.com/package/@avarok/hewstone",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "16.5× faster on 268 files of three AWS modules, and 12.3× on one file",
+            "source": "https://github.com/Avarok-Cybersecurity/hewstone/blob/edf141d2de8bdc5eb1f339576a9bedf4316e714d/README.md"
+          },
+          "license": "MPL-2.0",
+          "name": "@cdktf/hcl2json",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/hewstone/blob/edf141d2de8bdc5eb1f339576a9bedf4316e714d/README.md",
+              "text": "MIT OR Apache-2.0; @cdktf/hcl2json is MPL-2.0"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/hewstone/blob/edf141d2de8bdc5eb1f339576a9bedf4316e714d/README.md",
+              "text": "16.5× faster than @cdktf/hcl2json 0.21.0 on 268 files of three AWS modules (39.7 ms against 656 ms), with 72 MB of memory against 170 MB"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/hewstone/blob/edf141d2de8bdc5eb1f339576a9bedf4316e714d/README.md",
+              "text": "all five functions keep their names, types, results and error messages; the small differences that are left are listed in docs/COMPAT.md"
+            },
+            {
+              "kind": "supply-chain",
+              "source": "https://github.com/Avarok-Cybersecurity/avarok-map/blob/main/data/dependencies.json",
+              "text": "0 dependencies on all levels; @cdktf/hcl2json 0.21.0 has 4"
+            }
+          ],
+          "reference_version": "0.21.0",
+          "registry": "npm:@cdktf/hcl2json",
+          "url": "https://www.npmjs.com/package/@cdktf/hcl2json"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/hewstone",
+      "site": "https://hewstone.avarok.net",
+      "status": "active",
+      "tagline": "Terraform files to JSON"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "requote",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, snailquote 7",
+        "target": {
+          "compiled_in": 0,
+          "installed": 7,
+          "name": "snailquote",
+          "registry": "crates.io",
+          "total": 7,
+          "version": "0.3.1"
+        }
+      },
+      "description": "Quote and unquote strings the way a shell writes them: escape() and unescape() for Rust. A drop-in replacement for the snailquote crate with no dependencies and no unsafe. MIT OR Apache-2.0.",
+      "headline": "19.72× faster than snailquote 0.3.1 at escaping 4,096 real commit titles",
+      "id": "requote",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "requote",
+      "packages": [
+        {
+          "name": "requote",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/requote",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "19.72× faster at escaping 4,096 real commit titles",
+            "source": "https://github.com/Avarok-Cybersecurity/requote/blob/c353cbec049000f7ece79662b3c2e26731ab1646/README.md"
+          },
+          "license": "GPL-3.0-only",
+          "name": "snailquote",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/requote/blob/c353cbec049000f7ece79662b3c2e26731ab1646/README.md",
+              "text": "MIT OR Apache-2.0; snailquote is GPL-3.0-only"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/requote/blob/c353cbec049000f7ece79662b3c2e26731ab1646/README.md",
+              "text": "19.72× faster than snailquote 0.3.1 at escaping 4,096 real commit titles (35.9 vs 707 ns); reading them back 1.88×, and 1.06× at the least"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/requote/blob/c353cbec049000f7ece79662b3c2e26731ab1646/README.md",
+              "text": "A drop-in replacement: rename the dependency, with snailquote's own 6 tests passing unmodified"
+            },
+            {
+              "kind": "supply-chain",
+              "source": "https://github.com/Avarok-Cybersecurity/avarok-map/blob/main/data/dependencies.json",
+              "text": "0 dependencies on all levels; snailquote 0.3.1 has 7"
+            }
+          ],
+          "reference_version": "0.3.1",
+          "registry": "crates.io:snailquote",
+          "url": "https://crates.io/crates/snailquote"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/requote",
+      "site": "https://requote.avarok.net",
+      "status": "active",
+      "tagline": "string quoting and unquoting"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "@avarok/uasift",
+          "registry": "npm",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, ua-parser-js 3",
+        "target": {
+          "compiled_in": 0,
+          "installed": 3,
+          "name": "ua-parser-js",
+          "registry": "npm",
+          "total": 3,
+          "version": "2.0.11"
+        }
+      },
+      "description": "User-agent parser for Node.js, browsers and Rust: a drop-in replacement for ua-parser-js 2.0.11, 9.6x faster, without dependencies. MIT OR Apache-2.0.",
+      "headline": "9.55× faster than ua-parser-js 2.0.11 on 10,100 real user agents, with identical results",
+      "id": "uasift",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "uasift",
+      "packages": [
+        {
+          "name": "uasift",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/uasift",
+          "version": "0.1.0"
+        },
+        {
+          "name": "@avarok/uasift",
+          "registry": "npm",
+          "url": "https://www.npmjs.com/package/@avarok/uasift",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "9.55× faster on 10,100 real user agents, and 2.40× faster than the MIT line 1.0.42",
+            "source": "https://github.com/Avarok-Cybersecurity/uasift/blob/4ba143c23ea3c459202fcfcc33bb2d734721181a/README.md"
+          },
+          "license": "AGPL-3.0-or-later",
+          "name": "ua-parser-js",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/uasift/blob/4ba143c23ea3c459202fcfcc33bb2d734721181a/README.md",
+              "text": "MIT OR Apache-2.0; ua-parser-js 2 is AGPL-3.0-or-later, and 1.x is MIT"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/uasift/blob/4ba143c23ea3c459202fcfcc33bb2d734721181a/README.md",
+              "text": "9.55× faster than ua-parser-js 2.0.11 on 10,100 real user agents (4.21 µs against 40.3 µs); loading it and parsing once 1.06×"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/uasift/blob/4ba143c23ea3c459202fcfcc33bb2d734721181a/docs/design/04-proof.md",
+              "text": "the same interface and, for 26,526 of 26,567 user agents it was not written from, the same results"
+            },
+            {
+              "kind": "supply-chain",
+              "source": "https://github.com/Avarok-Cybersecurity/avarok-map/blob/main/data/dependencies.json",
+              "text": "0 dependencies on all levels; ua-parser-js 2.0.11 has 3"
+            }
+          ],
+          "reference_version": "2.0.11",
+          "registry": "npm:ua-parser-js",
+          "url": "https://www.npmjs.com/package/ua-parser-js"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/uasift",
+      "site": "https://uasift.avarok.net",
+      "status": "active",
+      "tagline": "user-agent parser"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "jsontint",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, colored_json 7",
+        "target": {
+          "compiled_in": 0,
+          "installed": 7,
+          "name": "colored_json",
+          "registry": "crates.io",
+          "total": 7,
+          "version": "5.0.0"
+        }
+      },
+      "description": "Pretty-print JSON with terminal colours, in Rust. The output of colored_json 5.0 without dependencies. MIT OR Apache-2.0",
+      "headline": "7.86× faster than colored_json 5.0.0 at colouring 632 KB of real JSON text",
+      "id": "jsontint",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "jsontint",
+      "packages": [
+        {
+          "name": "jsontint",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/jsontint",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "7.86× faster at colouring 632 KB of real JSON text",
+            "source": "https://github.com/Avarok-Cybersecurity/jsontint/blob/bc7411f4cc07357cdb047ca240f390870a5c7420/README.md"
+          },
+          "license": "EPL-2.0",
+          "name": "colored_json",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/jsontint/blob/bc7411f4cc07357cdb047ca240f390870a5c7420/README.md",
+              "text": "MIT OR Apache-2.0; colored_json is EPL-2.0"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/jsontint/blob/bc7411f4cc07357cdb047ca240f390870a5c7420/README.md",
+              "text": "7.86× faster than colored_json 5.0.0 at colouring 632 KB of real JSON text (1.30 vs 10.2 ms); values 2.47× to 5.00×, and a document of long decimal numbers 1.85×, the least"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/jsontint/blob/bc7411f4cc07357cdb047ca240f390870a5c7420/README.md",
+              "text": "The same names and the same output, byte for byte, with colored_json's own 11 integration tests passing unmodified; serde values need a feature"
+            },
+            {
+              "kind": "supply-chain",
+              "source": "https://github.com/Avarok-Cybersecurity/avarok-map/blob/main/data/dependencies.json",
+              "text": "0 dependencies on all levels; colored_json 5.0.0 has 7"
+            }
+          ],
+          "reference_version": "5.0.0",
+          "registry": "crates.io:colored_json",
+          "url": "https://crates.io/crates/colored_json"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/jsontint",
+      "site": "https://jsontint.avarok.net",
+      "status": "active",
+      "tagline": "coloured JSON for the terminal"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "billhook",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, tred not counted",
+        "target": {
+          "compiled_in": null,
+          "installed": null,
+          "name": "graphviz/graphviz",
+          "registry": "github",
+          "total": null,
+          "version": "16.1.2"
+        }
+      },
+      "description": "Removes the edges of a Graphviz DOT graph that longer paths already imply (transitive reduction, the job of tred) and leaves the rest of the text as it was. A Rust program and library without dependencies or unsafe code.",
+      "headline": "1,716× faster than tred 16.1.2 on the commit graph of Git 2.47.0, and 1.88× on the graph that gains least",
+      "id": "billhook",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "billhook",
+      "packages": [
+        {
+          "name": "billhook",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/billhook",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "1,716× faster on the commit graph of Git 2.47.0",
+            "source": "https://github.com/Avarok-Cybersecurity/billhook/blob/18f40ae345fdc02dca0fe2597590ec6fc0437bf6/README.md"
+          },
+          "license": "EPL-2.0",
+          "name": "tred",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/billhook/blob/18f40ae345fdc02dca0fe2597590ec6fc0437bf6/README.md",
+              "text": "MIT OR Apache-2.0; Graphviz is EPL-2.0"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/billhook/blob/18f40ae345fdc02dca0fe2597590ec6fc0437bf6/README.md",
+              "text": "1,716× faster than tred 16.1.2 on the commit graph of Git 2.47.0 (129 ms vs 221 s), 7.09× on the packages of Debian 12, and 1.88× at the least"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/billhook/blob/18f40ae345fdc02dca0fe2597590ec6fc0437bf6/README.md",
+              "text": "The options of tred, and the same graph wherever there is no cycle; comments and layout stay. It does this one job of Graphviz and draws nothing"
+            }
+          ],
+          "reference_version": "16.1.2",
+          "registry": "github:graphviz/graphviz",
+          "url": "https://graphviz.org/docs/cli/tred/"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/billhook",
+      "site": "https://billhook.avarok.net",
+      "status": "active",
+      "tagline": "fewer arrows in DOT graphs"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "tuckpoint",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, crudini 1",
+        "target": {
+          "compiled_in": 0,
+          "installed": 1,
+          "name": "crudini",
+          "registry": "pypi",
+          "total": 1,
+          "version": "0.9.6"
+        }
+      },
+      "description": "Reads and edits INI files from the shell and leaves comments, order and spacing as they were. The commands, results and exit codes of crudini without Python. A Rust program and library without dependencies or unsafe code.",
+      "headline": "27.6× faster than crudini 0.9.6 in a shell script that sets 100 options in PHP's php.ini, and 11.2× with all changes in one call",
+      "id": "tuckpoint",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "tuckpoint",
+      "packages": [
+        {
+          "name": "tuckpoint",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/tuckpoint",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "27.6× faster in a shell script that sets 100 options in PHP's php.ini",
+            "source": "https://github.com/Avarok-Cybersecurity/tuckpoint/blob/1f632269a23dc19230b9db6ff0e7568c233fb4b4/README.md"
+          },
+          "license": "GPL-2.0-only",
+          "name": "crudini",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/tuckpoint/blob/1f632269a23dc19230b9db6ff0e7568c233fb4b4/README.md",
+              "text": "MIT OR Apache-2.0; crudini is GPL-2.0-only"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/tuckpoint/blob/1f632269a23dc19230b9db6ff0e7568c233fb4b4/README.md",
+              "text": "27.6× faster than crudini 0.9.6 in a shell script that sets 100 options in php.ini (1.55 vs 42.6 ms a call), because no Python starts; 11.2× at the least, with all changes in one call"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/tuckpoint/blob/1f632269a23dc19230b9db6ff0e7568c233fb4b4/README.md",
+              "text": "The same command line, with crudini's own 158 tests passing unmodified. It is no Python module"
+            },
+            {
+              "kind": "supply-chain",
+              "source": "https://github.com/Avarok-Cybersecurity/avarok-map/blob/main/data/dependencies.json",
+              "text": "0 dependencies on all levels; crudini 0.9.6 has 1"
+            }
+          ],
+          "reference_version": "0.9.6",
+          "registry": "pypi:crudini",
+          "url": "https://github.com/pixelb/crudini"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/tuckpoint",
+      "site": "https://tuckpoint.avarok.net",
+      "status": "active",
+      "tagline": "INI files from the shell"
+    },
+    {
+      "category": "copyleft",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "callgrove",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.0"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, gprof2dot 0",
+        "target": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "gprof2dot",
+          "registry": "pypi",
+          "total": 0,
+          "version": "2026.12.5"
+        }
+      },
+      "description": "Call graphs from profiler output: a drop-in replacement for the gprof2dot 2026.12.5 command, written in Rust. Reads cProfile, perf, callgrind, gprof, folded stacks and more, writes the same Graphviz dot text. One program, no Python, no dependencies, no unsafe. MIT OR Apache-2.0.",
+      "headline": "10.8× faster than gprof2dot 2026.12.5 from the cProfile file of a Sphinx build to the graph",
+      "id": "callgrove",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.0"
+      },
+      "name": "callgrove",
+      "packages": [
+        {
+          "name": "callgrove",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/callgrove",
+          "version": "0.1.0"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "10.1× to 93.6× faster on 13 recorded profiles, Python's start included",
+            "source": "https://github.com/Avarok-Cybersecurity/callgrove/blob/38ea7afd94badc704c29e2b8ad84c331ad6be0ab/README.md"
+          },
+          "license": "LGPL-3.0",
+          "name": "gprof2dot",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/callgrove/blob/38ea7afd94badc704c29e2b8ad84c331ad6be0ab/README.md",
+              "text": "MIT OR Apache-2.0; gprof2dot is LGPL-3.0"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/callgrove/blob/38ea7afd94badc704c29e2b8ad84c331ad6be0ab/README.md",
+              "text": "10.8× faster than gprof2dot 2026.12.5 from the cProfile file of a Sphinx build to the graph (13.0 ms against 139 ms), 10.1× at the least"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/callgrove/blob/38ea7afd94badc704c29e2b8ad84c331ad6be0ab/README.md",
+              "text": "the same command line and the same Graphviz text for all nine formats; a program, not a Python module"
+            }
+          ],
+          "reference_version": "2026.12.5",
+          "registry": "pypi:gprof2dot",
+          "url": "https://pypi.org/project/gprof2dot/"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/callgrove",
+      "site": "https://callgrove.avarok.net",
+      "status": "active",
+      "tagline": "call graphs from profiles"
     },
     {
       "category": "ai",
@@ -1405,8 +1961,8 @@
       "headline": "A post-quantum, peer-to-peer collaborative workspace",
       "id": "citadel-workspace",
       "latest_release": {
-        "date": "2027-01-01",
-        "tag": "agent-v0.15.46"
+        "date": "2027-01-02",
+        "tag": "agent-v0.15.48"
       },
       "name": "Citadel Workspace",
       "packages": [],
@@ -1717,6 +2273,81 @@
       "site": null,
       "status": "launched",
       "tagline": "small-frame lossless codec"
+    },
+    {
+      "category": "performance",
+      "dependencies": {
+        "measured_at": "2027-01-02",
+        "other_targets": [],
+        "ours": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "abacist",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "0.1.1"
+        },
+        "platform": "x86_64-unknown-linux-gnu",
+        "summary": "dependencies: 0, evalexpr 0",
+        "target": {
+          "compiled_in": 0,
+          "installed": 0,
+          "name": "evalexpr",
+          "registry": "crates.io",
+          "total": 0,
+          "version": "11.3.1"
+        }
+      },
+      "description": "Evaluates formulas with numbers, strings, variables and functions in Rust: a drop-in replacement for evalexpr 11.3.1, its last MIT release, without dependencies or unsafe code. MIT OR Apache-2.0.",
+      "headline": "4.53× faster than evalexpr 11.3.1 filtering the earthquakes of a USGS catalog with one formula",
+      "id": "abacist",
+      "latest_release": {
+        "date": "2027-01-02",
+        "tag": "v0.1.1"
+      },
+      "name": "abacist",
+      "packages": [
+        {
+          "name": "abacist",
+          "registry": "crates.io",
+          "url": "https://crates.io/crates/abacist",
+          "version": "0.1.1"
+        }
+      ],
+      "replaces": [
+        {
+          "benchmark": {
+            "headline": "4.53× faster filtering the earthquakes of a USGS catalog with one formula",
+            "source": "https://github.com/Avarok-Cybersecurity/abacist/blob/3f09a87e0a133375b2ea82782dfae0e86eec808b/README.md"
+          },
+          "license": "MIT (AGPL-3.0-only since 12.0.0)",
+          "name": "evalexpr",
+          "reasons_obsoleted": [
+            {
+              "kind": "license",
+              "source": "https://github.com/Avarok-Cybersecurity/abacist/blob/3f09a87e0a133375b2ea82782dfae0e86eec808b/README.md",
+              "text": "MIT OR Apache-2.0; evalexpr is AGPL-3.0-only since 12.0.0, and 11.3.1 was its last release under MIT"
+            },
+            {
+              "kind": "speed",
+              "source": "https://github.com/Avarok-Cybersecurity/abacist/blob/3f09a87e0a133375b2ea82782dfae0e86eec808b/README.md",
+              "text": "4.53× faster than evalexpr 11.3.1 filtering the earthquakes of a USGS catalog with one compiled formula (101 vs 457 ns per row), 2.15× without a code change"
+            },
+            {
+              "kind": "api-compat",
+              "source": "https://github.com/Avarok-Cybersecurity/abacist/blob/3f09a87e0a133375b2ea82782dfae0e86eec808b/README.md",
+              "text": "A drop-in replacement for evalexpr 11.3.1: rename the dependency, with its own 48 tests passing unmodified. It does not replace versions 12 to 14"
+            }
+          ],
+          "reference_version": "11.3.1",
+          "registry": "crates.io:evalexpr",
+          "url": "https://crates.io/crates/evalexpr"
+        }
+      ],
+      "repo": "https://github.com/Avarok-Cybersecurity/abacist",
+      "site": "https://abacist.avarok.net",
+      "status": "active",
+      "tagline": "formulas with variables"
     },
     {
       "category": "tools",
